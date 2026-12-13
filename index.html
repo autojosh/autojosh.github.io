@@ -57,6 +57,7 @@ button{font:inherit;letter-spacing:inherit}
 .links a:hover::after{transform:scaleX(1)}
 .navcv{margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border-radius:2px;transition:background-color .3s}
 .navcv svg{width:15px;height:15px}
+.navcv .cvf{margin-right:-7px}
 .navcv:hover{background:rgba(255,255,255,.14);text-decoration:none}
 .navcv+.navcta{margin-left:10px}
 .navcta{margin-left:auto;color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;border:2px solid #fff;transition:background-color .3s,color .3s}
@@ -65,20 +66,7 @@ button{font:inherit;letter-spacing:inherit}
 .burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .35s var(--ease)}
 .burger span:first-child{top:17px}.burger span:last-child{top:25px}
 .links a.mob,.brand .bi{display:none}
-@media (max-width:1080px){
- .burger,.navcta{display:none}
- .nav::before{background:rgba(0,0,0,.92)}
- .nav .in{gap:10px;height:58px;padding:0 0 0 16px}
- .brand .bf{display:none}.brand .bi{display:inline;font-size:15px;letter-spacing:.12em}
- .links{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);padding:0 10px}
- .links::-webkit-scrollbar{display:none}
- .links a,.links a.mob{display:inline-block;flex:none;scroll-snap-align:start;font-size:12px;letter-spacing:.08em;padding:9px 11px;margin:0;border-radius:20px}
- .links a::after{display:none}
- .links a.on{background:#fff;color:#000}
- .navcv{display:inline-flex;flex:none;margin:0;padding:0 14px;height:58px;font-size:11.5px;letter-spacing:.06em;gap:5px;background:#0a8f55;border-radius:0}
- .navcv:hover{background:#0b9e5e}
-}
+
 /* mobile menu: slides in from the right, swipe right to close */
 .menu{position:fixed;inset:0;z-index:60;pointer-events:none}
 .menu .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
@@ -398,6 +386,26 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
   .status i,.cue svg{animation:none}
   .statement .w{color:var(--ink)}
 }
+@media (max-width:1080px){
+ .burger,.navcta{display:none}
+ .nav::before{background:rgba(8,10,12,.78);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
+ .nav .in{gap:0;height:56px;padding:0}
+ .brand{flex:none;height:56px;display:flex;align-items:center;padding:0 14px 0 16px;margin:0;border-radius:0;border-right:1px solid rgba(255,255,255,.1)}
+ .brand .bf{display:none}.brand .bi{display:inline;font-size:14px;letter-spacing:.14em}
+ .links{position:relative;display:flex;gap:0;flex:1;min-width:0;height:56px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0;
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+ .links::-webkit-scrollbar{display:none}
+ .links::before,.links::after{content:"";flex:none;width:calc(50% - 40px)}
+ .links a,.links a.mob{display:inline-block;flex:none;scroll-snap-align:center;scroll-snap-stop:always;font-size:12px;font-weight:700;letter-spacing:.16em;padding:0 14px;line-height:56px;margin:0;color:#fff;opacity:.25;transition:opacity .15s,transform .15s;transform:scale(.92)}
+ .links a::after{display:block;left:14px;right:14px;bottom:0;height:2px;background:#22c26e;transform:scaleX(0);transition:transform .2s}
+ .links a.on{opacity:1;transform:none}.links a.on::after{transform:scaleX(1)}
+ .navcv{display:inline-flex;flex:none;margin:0;height:56px;padding:0 16px 0 26px;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#04140b;border-radius:0;
+   background:linear-gradient(120deg,#2fe089,#0a8f55);clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);position:relative}
+ .navcv .cvf{display:none}
+ .navcv svg{color:#04140b;width:14px;height:14px}
+ .navcv:hover{background:linear-gradient(120deg,#5df0a6,#0b9e5e)}
+ .navcv:active{filter:brightness(.92)}
+}
 </style>
 </head>
 <body>
@@ -414,7 +422,7 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
       <a href="#education">Education</a>
       <a class="mob" href="#contact">Contact</a>
     </div>
-    <a class="navcv" href="./assets/Joshua_Jalali_Controls_Engineer_CV_2page.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Detailed CV</a>
+    <a class="navcv" href="./assets/Joshua_Jalali_Controls_Engineer_CV_2page.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg><span class="cvf">Detailed&nbsp;</span>CV</a>
     <a class="navcta" href="#contact">Contact</a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -1171,7 +1179,7 @@ addEventListener('touchmove', e => { if (ex !== null && ex - e.touches[0].client
 function onScroll() {
   const y = scrollY, h = innerHeight;
   nav.classList.toggle('solid', y > h * .9);
-  if (!menu.classList.contains('open')) { if (y > lastY + 6 && y > h * .5) nav.classList.add('hide'); else if (y < lastY - 6) nav.classList.remove('hide'); }
+  if (innerWidth > 1080 && !menu.classList.contains('open')) { if (y > lastY + 6 && y > h * .5) nav.classList.add('hide'); else if (y < lastY - 6) nav.classList.remove('hide'); }
   lastY = y;
   if (!reduce) { const p = clamp(y / (h * .7), 0, 1); hc.style.opacity = 1 - p; hc.style.transform = `translateY(${-p * 40}px) scale(${1 - p * .04})`; }
   // statement word lighting
@@ -1220,17 +1228,26 @@ d.getElementById('f').addEventListener('submit', e => {
 });
 })();
 
-// highlight the current section in the swipeable mobile bar
+// mobile section picker: swipe the bar, the centered section is shown at once; scrolling the page moves the bar
 (() => {
-  const ls = [...document.querySelectorAll('.links a')], box = document.querySelector('.links');
-  const map = new Map(ls.map(a => [a.getAttribute('href').slice(1), a]));
-  let cur = null;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const a = map.get(e.target.id); if (!a || a === cur) return;
-    cur && cur.classList.remove('on'); a.classList.add('on'); cur = a;
-    if (innerWidth <= 1080) box.scrollTo({left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth'});
-  }), {rootMargin: '-45% 0px -50% 0px'});
-  map.forEach((a, id) => { const el = document.getElementById(id); el && io.observe(el); });
+  const box = document.querySelector('.links'), ls = [...box.querySelectorAll('a')];
+  const secs = ls.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const mob = () => innerWidth <= 1080;
+  let cur = -1, prog = false, userT = 0, t = null;
+  const mark = i => { if (i === cur) return; cur = i; ls.forEach((a, j) => a.classList.toggle('on', j === i)); };
+  const center = i => { const a = ls[i]; prog = true; box.scrollTo({left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: 'instant'}); requestAnimationFrame(() => requestAnimationFrame(() => prog = false)); };
+  const centered = () => { const m = box.scrollLeft + box.clientWidth / 2; let k = 0, best = 1e9; ls.forEach((a, j) => { const dd = Math.abs(a.offsetLeft + a.offsetWidth / 2 - m); if (dd < best) { best = dd; k = j; } }); return k; };
+  const go = i => { const el = secs[i]; if (!el) return; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, el.getBoundingClientRect().top + scrollY - 56); document.documentElement.style.scrollBehavior = ''; requestAnimationFrame(() => nav.classList.remove('hide')); };
+  box.addEventListener('touchstart', () => { userT = 1; }, {passive: true});
+  box.addEventListener('scroll', () => {
+    if (!mob() || prog) return;
+    mark(centered());
+    clearTimeout(t); t = setTimeout(() => { if (userT) { userT = 0; go(cur); } }, 90);
+  }, {passive: true});
+  if ('onscrollend' in window) box.addEventListener('scrollend', () => { if (mob() && userT && !prog) { clearTimeout(t); userT = 0; mark(centered()); go(cur); } });
+  ls.forEach((a, i) => a.addEventListener('click', e => { if (!mob()) return; e.preventDefault(); mark(i); center(i); go(i); }));
+  const onPage = () => { if (userT) return; let k = -1; secs.forEach((el, j) => { if (el && el.getBoundingClientRect().top < innerHeight * .45) k = j; }); if (k < 0) k = 0; if (k !== cur) { mark(k); if (mob()) center(k); } };
+  addEventListener('scroll', onPage, {passive: true}); addEventListener('resize', onPage); onPage();
 })();
 </script>
 </body>
