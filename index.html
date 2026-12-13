@@ -64,7 +64,21 @@ button{font:inherit;letter-spacing:inherit}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .35s var(--ease)}
 .burger span:first-child{top:17px}.burger span:last-child{top:25px}
-@media (max-width:1080px){.links,.navcta,.navcv{display:none}.burger{display:block}.brand{font-size:14px;letter-spacing:.26em}}
+.links a.mob,.brand .bi{display:none}
+@media (max-width:1080px){
+ .burger,.navcta{display:none}
+ .nav::before{background:rgba(0,0,0,.92)}
+ .nav .in{gap:10px;height:58px;padding:0 0 0 16px}
+ .brand .bf{display:none}.brand .bi{display:inline;font-size:15px;letter-spacing:.12em}
+ .links{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+   -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);padding:0 10px}
+ .links::-webkit-scrollbar{display:none}
+ .links a,.links a.mob{display:inline-block;flex:none;scroll-snap-align:start;font-size:12px;letter-spacing:.08em;padding:9px 11px;margin:0;border-radius:20px}
+ .links a::after{display:none}
+ .links a.on{background:#fff;color:#000}
+ .navcv{display:inline-flex;flex:none;margin:0;padding:0 14px;height:58px;font-size:11.5px;letter-spacing:.06em;gap:5px;background:#0a8f55;border-radius:0}
+ .navcv:hover{background:#0b9e5e}
+}
 /* mobile menu: slides in from the right, swipe right to close */
 .menu{position:fixed;inset:0;z-index:60;pointer-events:none}
 .menu .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
@@ -391,13 +405,14 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
 
 <nav class="nav" id="nav" aria-label="Main">
   <div class="in">
-    <a class="brand" href="#top">Joshua Jalali</a>
+    <a class="brand" href="#top"><span class="bf">Joshua Jalali</span><span class="bi" aria-hidden="true">JJ</span></a>
     <div class="links">
       <a href="#skills">Skills</a>
       <a href="#ladder">Ladder logic</a>
       <a href="#approach">Approach</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
+      <a class="mob" href="#contact">Contact</a>
     </div>
     <a class="navcv" href="./assets/Joshua_Jalali_Controls_Engineer_CV_2page.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>Detailed CV</a>
     <a class="navcta" href="#contact">Contact</a>
@@ -1151,7 +1166,7 @@ panel.addEventListener('touchmove', e => { if (sx === null) return; dx = Math.ma
 panel.addEventListener('touchend', () => { panel.style.transition = ''; if (dx > 70) setMenu(false); else panel.style.transform = ''; sx = null; });
 // swipe left from the right screen edge opens the menu on phones
 let ex = null;
-addEventListener('touchstart', e => { const x = e.touches[0].clientX; ex = (innerWidth <= 900 && x > innerWidth - 24 && !menu.classList.contains('open')) ? x : null; }, {passive: true});
+addEventListener('touchstart', e => { const x = e.touches[0].clientX; ex = (false && x > innerWidth - 24 && !menu.classList.contains('open')) ? x : null; }, {passive: true});
 addEventListener('touchmove', e => { if (ex !== null && ex - e.touches[0].clientX > 50) { ex = null; setMenu(true); } }, {passive: true});
 function onScroll() {
   const y = scrollY, h = innerHeight;
@@ -1203,6 +1218,19 @@ d.getElementById('f').addEventListener('submit', e => {
   const body = `${v('fm')}\n\n${v('fn')}${v('fc') ? ', ' + v('fc') : ''}`;
   location.href = `mailto:josh@juliaspace.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
 });
+})();
+
+// highlight the current section in the swipeable mobile bar
+(() => {
+  const ls = [...document.querySelectorAll('.links a')], box = document.querySelector('.links');
+  const map = new Map(ls.map(a => [a.getAttribute('href').slice(1), a]));
+  let cur = null;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const a = map.get(e.target.id); if (!a || a === cur) return;
+    cur && cur.classList.remove('on'); a.classList.add('on'); cur = a;
+    if (innerWidth <= 1080) box.scrollTo({left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth'});
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  map.forEach((a, id) => { const el = document.getElementById(id); el && io.observe(el); });
 })();
 </script>
 </body>
