@@ -396,9 +396,9 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
    -webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
  .links::-webkit-scrollbar{display:none}
  .links::before,.links::after{content:"";flex:none;width:calc(50% - 40px)}
- .links a,.links a.mob{display:inline-block;flex:none;scroll-snap-align:center;scroll-snap-stop:always;font-size:12px;font-weight:700;letter-spacing:.16em;padding:0 14px;line-height:56px;margin:0;color:#fff;opacity:.25;transition:opacity .15s,transform .15s;transform:scale(.92)}
+ .links a,.links a.mob{display:inline-block;flex:none;scroll-snap-align:center;font-size:12px;font-weight:700;letter-spacing:.16em;padding:0 14px;line-height:56px;margin:0;color:#fff;opacity:.25;will-change:opacity,transform}
  .links a::after{display:block;left:14px;right:14px;bottom:0;height:2px;background:#22c26e;transform:scaleX(0);transition:transform .2s}
- .links a.on{opacity:1;transform:none}.links a.on::after{transform:scaleX(1)}
+ .links a.on::after{transform:scaleX(1)}
  .navcv{display:inline-flex;flex:none;margin:0;height:56px;padding:0 16px 0 26px;gap:6px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#04140b;border-radius:0;
    background:linear-gradient(120deg,#2fe089,#0a8f55);clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);position:relative}
  .navcv .cvf{display:none}
@@ -1228,26 +1228,37 @@ d.getElementById('f').addEventListener('submit', e => {
 });
 })();
 
-// mobile section picker: swipe the bar, the centered section is shown at once; scrolling the page moves the bar
+// mobile section picker: a momentum wheel. Flick hard and it rolls far, drag gently and it moves one.
+// Items fade and shrink with distance from the center; when it settles, the page glides to that section.
 (() => {
   const box = document.querySelector('.links'), ls = [...box.querySelectorAll('a')];
   const secs = ls.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const mob = () => innerWidth <= 1080;
-  let cur = -1, prog = false, userT = 0, t = null;
+  let cur = -1, prog = false, touching = false, userT = false, t = null, anim = 0, gliding = false, raf = 0;
+  const paint = () => { raf = 0; if (!mob()) { ls.forEach(a => { a.style.opacity = ''; a.style.transform = ''; }); return; }
+    const m = box.scrollLeft + box.clientWidth / 2;
+    ls.forEach(a => { const d = Math.abs(a.offsetLeft + a.offsetWidth / 2 - m) / (box.clientWidth / 2);
+      const k = Math.min(d, 1); a.style.opacity = (1 - k * .85).toFixed(3); a.style.transform = `scale(${(1 - k * .14).toFixed(3)})`; }); };
+  const queuePaint = () => { if (!raf) raf = requestAnimationFrame(paint); };
   const mark = i => { if (i === cur) return; cur = i; ls.forEach((a, j) => a.classList.toggle('on', j === i)); };
-  const center = i => { const a = ls[i]; prog = true; box.scrollTo({left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: 'instant'}); requestAnimationFrame(() => requestAnimationFrame(() => prog = false)); };
   const centered = () => { const m = box.scrollLeft + box.clientWidth / 2; let k = 0, best = 1e9; ls.forEach((a, j) => { const dd = Math.abs(a.offsetLeft + a.offsetWidth / 2 - m); if (dd < best) { best = dd; k = j; } }); return k; };
-  const go = i => { const el = secs[i]; if (!el) return; document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, el.getBoundingClientRect().top + scrollY - 56); document.documentElement.style.scrollBehavior = ''; requestAnimationFrame(() => nav.classList.remove('hide')); };
-  box.addEventListener('touchstart', () => { userT = 1; }, {passive: true});
-  box.addEventListener('scroll', () => {
-    if (!mob() || prog) return;
-    mark(centered());
-    clearTimeout(t); t = setTimeout(() => { if (userT) { userT = 0; go(cur); } }, 90);
-  }, {passive: true});
-  if ('onscrollend' in window) box.addEventListener('scrollend', () => { if (mob() && userT && !prog) { clearTimeout(t); userT = 0; mark(centered()); go(cur); } });
-  ls.forEach((a, i) => a.addEventListener('click', e => { if (!mob()) return; e.preventDefault(); mark(i); center(i); go(i); }));
-  const onPage = () => { if (userT) return; let k = -1; secs.forEach((el, j) => { if (el && el.getBoundingClientRect().top < innerHeight * .45) k = j; }); if (k < 0) k = 0; if (k !== cur) { mark(k); if (mob()) center(k); } };
-  addEventListener('scroll', onPage, {passive: true}); addEventListener('resize', onPage); onPage();
+  const center = (i, smooth) => { const a = ls[i]; prog = true; box.scrollTo({left: a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2, behavior: smooth ? 'smooth' : 'instant'}); clearTimeout(center.t); center.t = setTimeout(() => prog = false, smooth ? 450 : 50); queuePaint(); };
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const go = i => { const el = secs[i]; if (!el) return;
+    const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - 56), dy = y1 - y0;
+    const dur = Math.min(950, 420 + Math.abs(dy) * .12), t0 = performance.now(), id = ++anim; gliding = true;
+    const html = document.documentElement; html.style.scrollBehavior = 'auto';
+    const step = now => { if (id !== anim) return; const p = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + dy * ease(p));
+      if (p < 1) requestAnimationFrame(step); else { gliding = false; html.style.scrollBehavior = ''; } };
+    requestAnimationFrame(step); };
+  const settle = () => { if (!mob() || touching || prog) return; const k = centered(); mark(k); if (userT) { userT = false; go(k); } };
+  box.addEventListener('touchstart', () => { touching = true; userT = true; anim++; gliding = false; }, {passive: true});
+  box.addEventListener('touchend', () => { touching = false; clearTimeout(t); t = setTimeout(settle, 160); }, {passive: true});
+  box.addEventListener('scroll', () => { queuePaint(); if (!mob() || prog) return; mark(centered()); clearTimeout(t); t = setTimeout(settle, 160); }, {passive: true});
+  if ('onscrollend' in window) box.addEventListener('scrollend', () => { clearTimeout(t); settle(); });
+  ls.forEach((a, i) => a.addEventListener('click', e => { if (!mob()) return; e.preventDefault(); userT = false; mark(i); center(i, true); go(i); }));
+  const onPage = () => { if (touching || userT || gliding) return; let k = -1; secs.forEach((el, j) => { if (el && el.getBoundingClientRect().top < innerHeight * .45) k = j; }); if (k < 0) k = 0; if (k !== cur) { mark(k); if (mob()) center(k, true); } };
+  addEventListener('scroll', onPage, {passive: true}); addEventListener('resize', () => { onPage(); queuePaint(); }); onPage(); paint();
 })();
 </script>
 </body>
