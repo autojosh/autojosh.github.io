@@ -64,7 +64,7 @@ button{font:inherit;letter-spacing:inherit}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .35s var(--ease)}
 .burger span:first-child{top:17px}.burger span:last-child{top:25px}
-@media (max-width:900px){.links,.navcta,.navcv{display:none}.burger{display:block}.brand{font-size:14px;letter-spacing:.26em}}
+@media (max-width:1080px){.links,.navcta,.navcv{display:none}.burger{display:block}.brand{font-size:14px;letter-spacing:.26em}}
 /* mobile menu: slides in from the right, swipe right to close */
 .menu{position:fixed;inset:0;z-index:60;pointer-events:none}
 .menu .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .35s}
@@ -333,6 +333,9 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
 /* hover highlights */
 .links a{padding:8px 12px;margin:0 -12px;border-radius:6px;transition:background-color .25s,color .25s}
 .links{gap:24px}
+.links a,.navcv,.navcta{white-space:nowrap}
+@media (max-width:1180px){.edu-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.edu-grid{grid-template-columns:1fr}}
 .links a:hover{background:rgba(255,255,255,.14);color:#fff}
 .links a::after{left:12px;right:12px}
 .brand{padding:8px 10px;margin-left:-10px;border-radius:6px;transition:background-color .25s}
@@ -563,7 +566,7 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
       <article class="job">
         <p class="when">Sep 2026 – Present</p>
         <h3>Controls Engineer</h3>
-        <p class="org">Creative Werks, LLC · Chicago area, IL · contract packaging</p>
+        <p class="org">Creative Werks, LLC · Chicago area, IL</p>
         <ul>
           <li>Program and modify PLC and HMI logic (Allen-Bradley, Siemens) on automated packaging and conveying lines.</li>
           <li>Diagnose drives (VFDs), sensors, industrial networks and control panels.</li>
@@ -631,7 +634,7 @@ h2{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.04em;font-
   <div class="wrap">
     <p class="eyebrow grad reveal">Education</p>
     <h2 class="reveal">Electronics engineer, all the way down.</h2>
-    <p class="lead reveal">Three engineering degrees in electronics, electrical engineering and applied engineering, plus years teaching circuits, signals and systems.</p>
+    <p class="lead reveal">Four degrees in electronics, electrical engineering, applied engineering and applied mathematics, plus years teaching circuits, signals and systems.</p>
     <div class="edu-grid">
       <div class="deg reveal" style="--i:0"><p class="lvl">Ph.D.</p><h3>Applied Engineering, Electronics-ICT</h3><p>University of Antwerp, Belgium</p></div>
       <div class="deg reveal" style="--i:1"><p class="lvl">M.Sc.</p><h3>Electrical Engineering</h3><p>Ghent University, Belgium</p></div>
